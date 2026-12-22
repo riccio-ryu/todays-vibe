@@ -42,6 +42,7 @@ export async function proxy(req: NextRequest) {
   }
 
   // 3. 나머지 → 통과
+  //    Sentry tunnel(브라우저 에러 전송, DSN 해시 경로 POST)도 여기로 온다. 여기에 리다이렉트를 넣으면 에러 수집이 끊긴다.
   return NextResponse.next();
 }
 
